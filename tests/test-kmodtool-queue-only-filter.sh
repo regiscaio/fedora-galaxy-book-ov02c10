@@ -144,6 +144,29 @@ EOF
 		--akmod
 }
 
+# Accept the legacy template and the complete kmodtool 1.2.2 footer only.
+legacy="$test_root/legacy.spec"
+modern="$test_root/modern.spec"
+sed '/^# Build flags are inherited from the kernel$/d; /^%undefine _auto_set_build_flags$/d' \
+	"$raw_exact" > "$legacy"
+sed '/^%global kernel_versions /a # Build flags are inherited from the kernel\n%undefine _auto_set_build_flags' \
+	"$legacy" > "$modern"
+write_fake_kmodtool "$legacy" "$test_root/fake-old" > "$test_root/legacy.out"
+if rg -q '_auto_set_build_flags' "$test_root/legacy.out"; then
+	fail "legacy template gained a build flag directive"
+fi
+write_fake_kmodtool "$modern" "$test_root/fake-new" > "$test_root/modern.out"
+rg -q '^%undefine _auto_set_build_flags$' "$test_root/modern.out" || fail "build flags lost"
+for mutation in 's/^%undefine _auto_set_build_flags$/%undefine _unexpected/' \
+	'/^%undefine _auto_set_build_flags$/d'; do
+	sed "$mutation" "$modern" > "$test_root/bad-footer.spec"
+	status=0
+	write_fake_kmodtool "$test_root/bad-footer.spec" "$test_root/fake-bad-footer" \
+		> "$test_root/footer.out" 2> "$test_root/footer.err" || status=$?
+	[[ "$status" -eq 65 ]] || fail "modified or partial build flags accepted"
+	[[ ! -s "$test_root/footer.out" ]] || fail "invalid build flags leaked partial output"
+done
+
 # The filter implementation must buffer every line and emit no partial result
 # when the system kmodtool contract drifts.
 malformed="${test_root}/malformed.spec"

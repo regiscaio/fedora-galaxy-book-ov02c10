@@ -266,7 +266,16 @@ kmodtool_queue_only_validate_full_contract() {
 		for kernel in "${expected_kernels[@]}"; do
 			kernel_versions_line+=" ${kernel}___%{_usrsrc}/kernels/${kernel}"
 		done
-		expected_lines+=("${kernel_versions_line}" '')
+		expected_lines+=("${kernel_versions_line}")
+		# kmodtool 1.2.2 adds two lines before the final blank line.
+		# Verify both literally below, keeping older templates valid.
+		if ((${#source_lines[@]} == ${#expected_lines[@]} + 3)); then
+			expected_lines+=(
+				'# Build flags are inherited from the kernel'
+				'%undefine _auto_set_build_flags'
+			)
+		fi
+		expected_lines+=('')
 	fi
 
 	if ((${#source_lines[@]} != ${#expected_lines[@]})); then

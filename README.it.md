@@ -91,6 +91,10 @@ Durante la ricompilazione locale, `akmods` indica il kernel di destinazione.
 In questa modalità viene generato solo il relativo RPM. Il pacchetto comune
 già installato gestisce la coda di finalizzazione e non viene reinstallato.
 
+Dalla versione 1.00.29 il driver accetta sia il modello precedente di Fedora
+sia le opzioni di compilazione del kernel introdotte da `kmodtool` 1.2.2.
+Il filtro continua a rifiutare le direttive incomplete o modificate.
+
 ## Cosa cambia oggi la patch
 
 Il delta downstream attuale è volutamente piccolo:

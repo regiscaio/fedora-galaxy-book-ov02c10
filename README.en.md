@@ -89,6 +89,10 @@ During a local rebuild, `akmods` specifies the target kernel. In that mode
 the build produces only that kernel’s RPM. The installed common package
 continues to queue finalization and is not reinstalled by the rebuild.
 
+Starting with 1.00.29, the driver accepts both the previous Fedora template
+and the kernel build flags added by `kmodtool` 1.2.2. The filter still
+rejects incomplete or modified directives.
+
 ## What the patch changes today
 
 The current downstream delta is intentionally small:

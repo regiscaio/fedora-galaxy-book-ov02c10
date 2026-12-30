@@ -87,6 +87,10 @@ Na reconstrução local, o `akmods` indica o kernel de destino. Nesse modo, o
 pacote gera apenas o RPM daquele kernel. O `-common` instalado continua
 responsável pela fila de finalização; um rebuild não deve reinstalá-lo.
 
+A partir da versão 1.00.29, o driver aceita o modelo anterior do Fedora e
+as opções de compilação do kernel que o `kmodtool` 1.2.2 acrescentou.
+O filtro continua rejeitando diretivas incompletas ou alteradas.
+
 ## O que o patch muda hoje
 
 O delta downstream atual é intencionalmente pequeno:
